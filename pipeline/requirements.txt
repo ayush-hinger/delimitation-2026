@@ -1,0 +1,7 @@
+geopandas==1.2.0
+shapely==2.2.0
+pandas
+networkx==3.7
+gerrychain==1.0.0
+openpyxl
+matplotlib

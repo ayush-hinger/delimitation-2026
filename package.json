@@ -1,0 +1,40 @@
+{
+  "name": "delimitation-2026",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public explainer of India's proposed delimitation: today's constituencies and an illustrative modelled redraw on Census 2011 population.",
+  "scripts": {
+    "postinstall": "node scripts/copy-maplibre-worker.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:data": "tsx scripts/check-data.ts"
+  },
+  "dependencies": {
+    "d3-delaunay": "6.0.6",
+    "maplibre-gl": "6.20.0",
+    "next": "16.4.6",
+    "next-intl": "4.16.2",
+    "pmtiles": "4.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/d3-delaunay": "6.0.4",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

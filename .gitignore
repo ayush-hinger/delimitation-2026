@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.DS_Store
+
+# Large generated geodata: build locally with pipeline/, host tiles on object storage
+*.pmtiles
+pipeline/outputs/*.geojson
+pipeline/data/*.geojson
+pipeline/data/units_graph.json
+pipeline/.venv/
+__pycache__/
+public/maplibre/

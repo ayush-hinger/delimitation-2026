@@ -1,0 +1,32 @@
+{
+  "state": "HR",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 90,
+    "current_pc": 10,
+    "model_ac": 135,
+    "model_pc": 15
+  },
+  "bounds": [
+    74.4737,
+    27.6526,
+    77.6042,
+    30.9294
+  ],
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/redistrict.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Within-tehsil population detail is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified to about 120 m for the web."
+  ]
+}
