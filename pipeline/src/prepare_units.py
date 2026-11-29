@@ -48,6 +48,7 @@ def main():
     check = pca[(pca.Level == "SUB-DISTRICT") & (pca.TRU == "Total")].set_index("Subdistt").TOT_P
     assert (tot.TOT_P == check.reindex(tot.index)).all(), "villages + wards do not equal tehsil totals"
     dist = pca[(pca.Level == "DISTRICT") & (pca.TRU == "Total")].set_index("District")[["Name", "TOT_P", "P_SC", "P_ST"]]
+    dist = dist.assign(Name=dist.Name.str.strip())
     dist.to_csv(OUT / "district_pca_2011.csv")
 
     # --- sub-district polygons -------------------------------------------------
@@ -165,6 +166,11 @@ def main():
         main_c = main_c | c
     assert nx.is_connected(G)
 
+    real = units.loc[units.matched & ~units.tehsil.isin(spread), "pop"].sum()
+    json.dump({"real_village_share_pct": round(real / units["pop"].sum() * 100, 1),
+               "matched_villages": int(hit.sum()), "village_polygons": int((units.kind.str.startswith("village")).sum())},
+              open(OUT / "data_quality.json", "w"))
+    print("share of population sitting on a real matched village polygon:", round(real / units["pop"].sum() * 100, 1), "%")
     print("pop total", round(units["pop"].sum()), "SC share", units.sc_pop.sum() / units["pop"].sum())
     OUT.mkdir(exist_ok=True)
     keep = ["uid", "vilcode11", "name", "kind", "tehsil", "tehsil_name", "district",

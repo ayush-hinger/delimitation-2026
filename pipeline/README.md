@@ -18,9 +18,8 @@ Notes:
 
 - Large generated files (`data/*.geojson`, `data/units_graph.json`, `outputs/*.geojson`, `*.pmtiles`)
   are git-ignored. Rebuild them with the commands above.
-- `outputs/*.csv`, `metrics.json` and the PNG are committed from the 2026-11-29 prototype run.
-  `prepare_units.py` has since been updated to join village-level PCA; METHOD.md and the committed
-  outputs describe the earlier run, so re-run the pipeline and update METHOD.md before publishing
-  any Haryana numbers.
+- `outputs/*.csv`, `metrics.json` and the PNG are committed from the 2026-11-29 run that uses
+  village and ward level Census 2011 PCA (seed 2026). Urban areas are still placed by area because
+  ward polygons are missing; see METHOD.md "Limits".
 - Census PCA town/village workbooks for Haryana's 21 districts are in `data/census_pca_tv/`
   (Census of India 2011).

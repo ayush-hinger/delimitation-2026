@@ -66,11 +66,11 @@ def main():
     fig.suptitle("Haryana after a uniform 50% seat increase: an illustrative simulation",
                  x=0.04, ha="left", fontsize=17, fontweight="bold", color=INK, y=0.985)
     fig.text(0.04, 0.957, "ILLUSTRATIVE SIMULATION, NOT AN OFFICIAL OR PREDICTED DELIMITATION. "
-             "Village populations are modelled from real 2011 tehsil totals (spread by area).",
+             "Built from Census 2011 village and ward counts; city populations are placed by area.",
              fontsize=9.5, color="#c0392b", fontweight="bold")
     fig.legend(handles=[Patch(facecolor="white", edgecolor=INK2, hatch="////", label="Reserved for Scheduled Castes")],
                loc="lower left", bbox_to_anchor=(0.04, 0.01), frameon=False, fontsize=9)
-    fig.text(0.96, 0.015, "Data: Census of India 2011 via saketlab/censusindia & pigshell; boundaries: "
+    fig.text(0.96, 0.015, "Data: Census of India 2011 PCA (village/ward); boundaries: "
              "datta07/INDIAN-SHAPEFILES, DataMeet. Method: GerryChain ReCom.", ha="right", fontsize=7.5, color=INK2)
     plt.subplots_adjust(left=0.03, right=0.97, top=0.92, bottom=0.04, wspace=0.05, hspace=0.12)
     fig.savefig(OUT / "haryana_current_vs_simulated.png", facecolor=fig.get_facecolor())
