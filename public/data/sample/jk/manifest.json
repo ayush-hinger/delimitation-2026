@@ -1,0 +1,46 @@
+{
+  "state": "JK",
+  "name": "Jammu and Kashmir",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 107,
+    "current_pc": 6,
+    "model_ac": 135,
+    "model_pc": 8
+  },
+  "size_kb": {
+    "current_ac": 235,
+    "current_pc": 183,
+    "model_ac": 259,
+    "model_pc": 94
+  },
+  "simplify_m": {
+    "current_ac": 200,
+    "current_pc": 60,
+    "model_ac": 60,
+    "model_pc": 60
+  },
+  "bounds": [
+    72.5288,
+    32.2762,
+    80.327,
+    37.0776
+  ],
+  "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

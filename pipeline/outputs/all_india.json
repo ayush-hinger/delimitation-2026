@@ -1,0 +1,987 @@
+{
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "rule": "Each state's seats x 1.5, rounded half up, on Census 2011 population",
+  "states_modelled": 36,
+  "states_missing": [],
+  "population_2011": 1153182473,
+  "lok_sabha": {
+    "current": 543,
+    "simulated": 824,
+    "sc_reserved": 140,
+    "st_reserved": 80,
+    "worst_state_max_dev_pct": 19.17
+  },
+  "assembly": {
+    "current": 4123,
+    "simulated": 6188,
+    "sc_reserved": 976,
+    "st_reserved": 844,
+    "worst_state_max_dev_pct": 63.86
+  },
+  "seats_over_10pct": {
+    "assembly": 54,
+    "lok_sabha": 43
+  },
+  "states_from_village_polygons": 25,
+  "states_from_tehsil_polygons": 11,
+  "states": {
+    "JK": {
+      "name": "Jammu and Kashmir",
+      "population_2011": 12267013,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 2894,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 90,
+        "simulated": 135,
+        "max_dev_pct": 8.41,
+        "mean_abs_dev_pct": 3.29,
+        "mean_polsby_popper": 0.367,
+        "sc_reserved": 10,
+        "st_reserved": 14,
+        "districts_paired": 4,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 5,
+        "simulated": 8,
+        "max_dev_pct": 3.29,
+        "mean_polsby_popper": 0.25,
+        "seats_over_10pct": 0,
+        "sc_reserved": 1,
+        "st_reserved": 1
+      },
+      "runtime_s": 99.2
+    },
+    "LA": {
+      "name": "Ladakh",
+      "population_2011": 274289,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 63,
+      "real_village_share_pct": 0.0,
+      "assembly": null,
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 4.86,
+        "mean_polsby_popper": 0.361,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 2
+      },
+      "runtime_s": 8.9
+    },
+    "HP": {
+      "name": "Himachal Pradesh",
+      "population_2011": 6695024,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 2407,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 68,
+        "simulated": 102,
+        "max_dev_pct": 7.99,
+        "mean_abs_dev_pct": 1.95,
+        "mean_polsby_popper": 0.32,
+        "sc_reserved": 26,
+        "st_reserved": 6,
+        "districts_paired": 2,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 4,
+        "simulated": 6,
+        "max_dev_pct": 0.68,
+        "mean_polsby_popper": 0.196,
+        "seats_over_10pct": 0,
+        "sc_reserved": 2,
+        "st_reserved": 0
+      },
+      "runtime_s": 63.8
+    },
+    "PB": {
+      "name": "Punjab",
+      "population_2011": 27743338,
+      "units_from": "village polygons",
+      "units": 2840,
+      "real_village_share_pct": 68.7,
+      "assembly": {
+        "current": 117,
+        "simulated": 176,
+        "max_dev_pct": 11.21,
+        "mean_abs_dev_pct": 2.92,
+        "mean_polsby_popper": 0.217,
+        "sc_reserved": 56,
+        "st_reserved": 0,
+        "districts_paired": 0,
+        "seats_over_10pct": 1
+      },
+      "lok_sabha": {
+        "current": 13,
+        "simulated": 20,
+        "max_dev_pct": 7.41,
+        "mean_polsby_popper": 0.11,
+        "seats_over_10pct": 0,
+        "sc_reserved": 6,
+        "st_reserved": 0
+      },
+      "runtime_s": 453.4
+    },
+    "CH": {
+      "name": "Chandigarh",
+      "population_2011": 1055450,
+      "units_from": "village polygons",
+      "units": 67,
+      "real_village_share_pct": 2.7,
+      "assembly": null,
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 2.23,
+        "mean_polsby_popper": 0.39,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 0
+      },
+      "runtime_s": 7.7
+    },
+    "UK": {
+      "name": "Uttarakhand",
+      "population_2011": 9803156,
+      "units_from": "village polygons",
+      "units": 2801,
+      "real_village_share_pct": 76.3,
+      "assembly": {
+        "current": 70,
+        "simulated": 105,
+        "max_dev_pct": 18.23,
+        "mean_abs_dev_pct": 3.81,
+        "mean_polsby_popper": 0.197,
+        "sc_reserved": 20,
+        "st_reserved": 3,
+        "districts_paired": 1,
+        "seats_over_10pct": 7
+      },
+      "lok_sabha": {
+        "current": 5,
+        "simulated": 8,
+        "max_dev_pct": 4.57,
+        "mean_polsby_popper": 0.158,
+        "seats_over_10pct": 0,
+        "sc_reserved": 2,
+        "st_reserved": 0
+      },
+      "runtime_s": 1774.1
+    },
+    "HR": {
+      "name": "Haryana",
+      "population_2011": 25351462,
+      "units_from": "village polygons",
+      "units": 2010,
+      "real_village_share_pct": 67.0,
+      "assembly": {
+        "current": 90,
+        "simulated": 135,
+        "max_dev_pct": 9.74,
+        "mean_abs_dev_pct": 3.55,
+        "mean_polsby_popper": 0.247,
+        "sc_reserved": 27,
+        "st_reserved": 0,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 10,
+        "simulated": 15,
+        "max_dev_pct": 4.9,
+        "mean_polsby_popper": 0.171,
+        "seats_over_10pct": 0,
+        "sc_reserved": 3,
+        "st_reserved": 0
+      },
+      "runtime_s": 151.6
+    },
+    "DL": {
+      "name": "Delhi",
+      "population_2011": 16787941,
+      "units_from": "village polygons",
+      "units": 2426,
+      "real_village_share_pct": 2.3,
+      "assembly": {
+        "current": 70,
+        "simulated": 105,
+        "max_dev_pct": 8.68,
+        "mean_abs_dev_pct": 3.4,
+        "mean_polsby_popper": 0.414,
+        "sc_reserved": 18,
+        "st_reserved": 0,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 7,
+        "simulated": 11,
+        "max_dev_pct": 4.42,
+        "mean_polsby_popper": 0.331,
+        "seats_over_10pct": 0,
+        "sc_reserved": 2,
+        "st_reserved": 0
+      },
+      "runtime_s": 129.5
+    },
+    "RJ": {
+      "name": "Rajasthan",
+      "population_2011": 68548437,
+      "units_from": "village polygons",
+      "units": 5653,
+      "real_village_share_pct": 62.4,
+      "assembly": {
+        "current": 200,
+        "simulated": 300,
+        "max_dev_pct": 11.56,
+        "mean_abs_dev_pct": 3.09,
+        "mean_polsby_popper": 0.194,
+        "sc_reserved": 53,
+        "st_reserved": 40,
+        "districts_paired": 1,
+        "seats_over_10pct": 2
+      },
+      "lok_sabha": {
+        "current": 25,
+        "simulated": 38,
+        "max_dev_pct": 7.84,
+        "mean_polsby_popper": 0.097,
+        "seats_over_10pct": 0,
+        "sc_reserved": 7,
+        "st_reserved": 5
+      },
+      "runtime_s": 1530.2
+    },
+    "UP": {
+      "name": "Uttar Pradesh",
+      "population_2011": 196732539,
+      "units_from": "village polygons",
+      "units": 12817,
+      "real_village_share_pct": 83.1,
+      "assembly": {
+        "current": 403,
+        "simulated": 605,
+        "max_dev_pct": 15.72,
+        "mean_abs_dev_pct": 3.01,
+        "mean_polsby_popper": 0.196,
+        "sc_reserved": 126,
+        "st_reserved": 3,
+        "districts_paired": 4,
+        "seats_over_10pct": 2
+      },
+      "lok_sabha": {
+        "current": 80,
+        "simulated": 120,
+        "max_dev_pct": 15.83,
+        "mean_polsby_popper": 0.113,
+        "seats_over_10pct": 11,
+        "sc_reserved": 25,
+        "st_reserved": 1
+      },
+      "runtime_s": 2561.5
+    },
+    "BR": {
+      "name": "Bihar",
+      "population_2011": 104099452,
+      "units_from": "village polygons",
+      "units": 7158,
+      "real_village_share_pct": 70.5,
+      "assembly": {
+        "current": 243,
+        "simulated": 365,
+        "max_dev_pct": 8.25,
+        "mean_abs_dev_pct": 2.47,
+        "mean_polsby_popper": 0.185,
+        "sc_reserved": 58,
+        "st_reserved": 5,
+        "districts_paired": 3,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 40,
+        "simulated": 60,
+        "max_dev_pct": 15.32,
+        "mean_polsby_popper": 0.115,
+        "seats_over_10pct": 13,
+        "sc_reserved": 10,
+        "st_reserved": 1
+      },
+      "runtime_s": 1947.5
+    },
+    "SK": {
+      "name": "Sikkim",
+      "population_2011": 610577,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 599,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 32,
+        "simulated": 48,
+        "max_dev_pct": 6.1,
+        "mean_abs_dev_pct": 2.09,
+        "mean_polsby_popper": 0.419,
+        "sc_reserved": 2,
+        "st_reserved": 16,
+        "districts_paired": 1,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 1.37,
+        "mean_polsby_popper": 0.336,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 1
+      },
+      "runtime_s": 41.7
+    },
+    "AR": {
+      "name": "Arunachal Pradesh",
+      "population_2011": 1372522,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 1880,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 60,
+        "simulated": 90,
+        "max_dev_pct": 10.17,
+        "mean_abs_dev_pct": 4.66,
+        "mean_polsby_popper": 0.405,
+        "sc_reserved": 0,
+        "st_reserved": 62,
+        "districts_paired": 11,
+        "seats_over_10pct": 2
+      },
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 1.56,
+        "mean_polsby_popper": 0.262,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 2
+      },
+      "runtime_s": 136.8
+    },
+    "NL": {
+      "name": "Nagaland",
+      "population_2011": 1954322,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 1943,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 60,
+        "simulated": 90,
+        "max_dev_pct": 7.13,
+        "mean_abs_dev_pct": 2.6,
+        "mean_polsby_popper": 0.381,
+        "sc_reserved": 0,
+        "st_reserved": 78,
+        "districts_paired": 3,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 0.22,
+        "mean_polsby_popper": 0.22,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 2
+      },
+      "runtime_s": 105.5
+    },
+    "MN": {
+      "name": "Manipur",
+      "population_2011": 2405559,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 1795,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 60,
+        "simulated": 90,
+        "max_dev_pct": 8.95,
+        "mean_abs_dev_pct": 2.9,
+        "mean_polsby_popper": 0.338,
+        "sc_reserved": 2,
+        "st_reserved": 43,
+        "districts_paired": 3,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 1.47,
+        "mean_polsby_popper": 0.253,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 1
+      },
+      "runtime_s": 61.2
+    },
+    "MZ": {
+      "name": "Mizoram",
+      "population_2011": 764780,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 870,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 40,
+        "simulated": 60,
+        "max_dev_pct": 9.7,
+        "mean_abs_dev_pct": 3.9,
+        "mean_polsby_popper": 0.375,
+        "sc_reserved": 0,
+        "st_reserved": 57,
+        "districts_paired": 1,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 0.18,
+        "mean_polsby_popper": 0.213,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 2
+      },
+      "runtime_s": 62.1
+    },
+    "TR": {
+      "name": "Tripura",
+      "population_2011": 3003015,
+      "units_from": "village polygons",
+      "units": 1498,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 60,
+        "simulated": 90,
+        "max_dev_pct": 6.49,
+        "mean_abs_dev_pct": 2.99,
+        "mean_polsby_popper": 0.385,
+        "sc_reserved": 16,
+        "st_reserved": 34,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 0.76,
+        "mean_polsby_popper": 0.227,
+        "seats_over_10pct": 0,
+        "sc_reserved": 1,
+        "st_reserved": 1
+      },
+      "runtime_s": 41.5
+    },
+    "ML": {
+      "name": "Meghalaya",
+      "population_2011": 2966889,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 1725,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 60,
+        "simulated": 90,
+        "max_dev_pct": 9.57,
+        "mean_abs_dev_pct": 2.78,
+        "mean_polsby_popper": 0.402,
+        "sc_reserved": 1,
+        "st_reserved": 78,
+        "districts_paired": 1,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 0.78,
+        "mean_polsby_popper": 0.269,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 3
+      },
+      "runtime_s": 49.3
+    },
+    "AS": {
+      "name": "Assam",
+      "population_2011": 28552382,
+      "units_from": "village polygons",
+      "units": 3896,
+      "real_village_share_pct": 73.7,
+      "assembly": {
+        "current": 126,
+        "simulated": 189,
+        "max_dev_pct": 63.86,
+        "mean_abs_dev_pct": 4.63,
+        "mean_polsby_popper": 0.164,
+        "sc_reserved": 14,
+        "st_reserved": 22,
+        "districts_paired": 4,
+        "seats_over_10pct": 11
+      },
+      "lok_sabha": {
+        "current": 14,
+        "simulated": 21,
+        "max_dev_pct": 4.83,
+        "mean_polsby_popper": 0.104,
+        "seats_over_10pct": 0,
+        "sc_reserved": 2,
+        "st_reserved": 2
+      },
+      "runtime_s": 712.0
+    },
+    "WB": {
+      "name": "West Bengal",
+      "population_2011": 69739263,
+      "units_from": "village polygons",
+      "units": 6621,
+      "real_village_share_pct": 88.9,
+      "assembly": {
+        "current": 294,
+        "simulated": 441,
+        "max_dev_pct": 7.47,
+        "mean_abs_dev_pct": 1.78,
+        "mean_polsby_popper": 0.151,
+        "sc_reserved": 119,
+        "st_reserved": 32,
+        "districts_paired": 1,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 42,
+        "simulated": 63,
+        "max_dev_pct": 3.77,
+        "mean_polsby_popper": 0.101,
+        "seats_over_10pct": 0,
+        "sc_reserved": 17,
+        "st_reserved": 5
+      },
+      "runtime_s": 606.6
+    },
+    "JH": {
+      "name": "Jharkhand",
+      "population_2011": 32988134,
+      "units_from": "village polygons",
+      "units": 3319,
+      "real_village_share_pct": 82.5,
+      "assembly": {
+        "current": 81,
+        "simulated": 122,
+        "max_dev_pct": 10.41,
+        "mean_abs_dev_pct": 4.19,
+        "mean_polsby_popper": 0.181,
+        "sc_reserved": 15,
+        "st_reserved": 32,
+        "districts_paired": 6,
+        "seats_over_10pct": 2
+      },
+      "lok_sabha": {
+        "current": 14,
+        "simulated": 21,
+        "max_dev_pct": 10.28,
+        "mean_polsby_popper": 0.107,
+        "seats_over_10pct": 1,
+        "sc_reserved": 3,
+        "st_reserved": 6
+      },
+      "runtime_s": 611.2
+    },
+    "OD": {
+      "name": "Odisha",
+      "population_2011": 41943105,
+      "units_from": "village polygons",
+      "units": 6191,
+      "real_village_share_pct": 86.4,
+      "assembly": {
+        "current": 147,
+        "simulated": 221,
+        "max_dev_pct": 9.46,
+        "mean_abs_dev_pct": 3.0,
+        "mean_polsby_popper": 0.175,
+        "sc_reserved": 38,
+        "st_reserved": 50,
+        "districts_paired": 2,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 21,
+        "simulated": 32,
+        "max_dev_pct": 11.98,
+        "mean_polsby_popper": 0.119,
+        "seats_over_10pct": 6,
+        "sc_reserved": 5,
+        "st_reserved": 7
+      },
+      "runtime_s": 799.7
+    },
+    "CG": {
+      "name": "Chhattisgarh",
+      "population_2011": 25545198,
+      "units_from": "village polygons",
+      "units": 3313,
+      "real_village_share_pct": 82.2,
+      "assembly": {
+        "current": 90,
+        "simulated": 135,
+        "max_dev_pct": 33.78,
+        "mean_abs_dev_pct": 4.87,
+        "mean_polsby_popper": 0.191,
+        "sc_reserved": 17,
+        "st_reserved": 41,
+        "districts_paired": 8,
+        "seats_over_10pct": 7
+      },
+      "lok_sabha": {
+        "current": 11,
+        "simulated": 17,
+        "max_dev_pct": 7.92,
+        "mean_polsby_popper": 0.106,
+        "seats_over_10pct": 0,
+        "sc_reserved": 2,
+        "st_reserved": 5
+      },
+      "runtime_s": 1065.9
+    },
+    "MP": {
+      "name": "Madhya Pradesh",
+      "population_2011": 72511593,
+      "units_from": "village polygons",
+      "units": 8005,
+      "real_village_share_pct": 80.1,
+      "assembly": {
+        "current": 230,
+        "simulated": 345,
+        "max_dev_pct": 9.36,
+        "mean_abs_dev_pct": 3.56,
+        "mean_polsby_popper": 0.174,
+        "sc_reserved": 54,
+        "st_reserved": 73,
+        "districts_paired": 7,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 29,
+        "simulated": 44,
+        "max_dev_pct": 7.93,
+        "mean_polsby_popper": 0.093,
+        "seats_over_10pct": 0,
+        "sc_reserved": 7,
+        "st_reserved": 9
+      },
+      "runtime_s": 1468.5
+    },
+    "GJ": {
+      "name": "Gujarat",
+      "population_2011": 60154142,
+      "units_from": "village polygons",
+      "units": 4327,
+      "real_village_share_pct": 60.1,
+      "assembly": {
+        "current": 182,
+        "simulated": 273,
+        "max_dev_pct": 16.38,
+        "mean_abs_dev_pct": 3.01,
+        "mean_polsby_popper": 0.203,
+        "sc_reserved": 18,
+        "st_reserved": 40,
+        "districts_paired": 3,
+        "seats_over_10pct": 2
+      },
+      "lok_sabha": {
+        "current": 26,
+        "simulated": 39,
+        "max_dev_pct": 5.09,
+        "mean_polsby_popper": 0.107,
+        "seats_over_10pct": 0,
+        "sc_reserved": 3,
+        "st_reserved": 6
+      },
+      "runtime_s": 685.5
+    },
+    "DN": {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "population_2011": 586956,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 80,
+      "real_village_share_pct": 0.0,
+      "assembly": null,
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 3.28,
+        "mean_polsby_popper": 0.233,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 1
+      },
+      "runtime_s": 4.8
+    },
+    "MH": {
+      "name": "Maharashtra",
+      "population_2011": 99931960,
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons",
+      "units": 4632,
+      "real_village_share_pct": 0.0,
+      "assembly": {
+        "current": 288,
+        "simulated": 432,
+        "max_dev_pct": 9.21,
+        "mean_abs_dev_pct": 2.69,
+        "mean_polsby_popper": 0.279,
+        "sc_reserved": 54,
+        "st_reserved": 45,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 48,
+        "simulated": 72,
+        "max_dev_pct": 4.89,
+        "mean_polsby_popper": 0.176,
+        "seats_over_10pct": 0,
+        "sc_reserved": 9,
+        "st_reserved": 7
+      },
+      "runtime_s": 1389.3
+    },
+    "AP": {
+      "name": "Andhra Pradesh",
+      "population_2011": 49386799,
+      "units_from": "village polygons",
+      "units": 4368,
+      "real_village_share_pct": 48.5,
+      "assembly": {
+        "current": 175,
+        "simulated": 263,
+        "max_dev_pct": 5.68,
+        "mean_abs_dev_pct": 1.88,
+        "mean_polsby_popper": 0.227,
+        "sc_reserved": 45,
+        "st_reserved": 14,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 25,
+        "simulated": 38,
+        "max_dev_pct": 11.82,
+        "mean_polsby_popper": 0.135,
+        "seats_over_10pct": 3,
+        "sc_reserved": 6,
+        "st_reserved": 2
+      },
+      "runtime_s": 1708.0
+    },
+    "TS": {
+      "name": "Telangana",
+      "population_2011": 34492931,
+      "units_from": "village polygons",
+      "units": 2774,
+      "real_village_share_pct": 32.2,
+      "assembly": {
+        "current": 119,
+        "simulated": 179,
+        "max_dev_pct": 10.65,
+        "mean_abs_dev_pct": 3.67,
+        "mean_polsby_popper": 0.284,
+        "sc_reserved": 28,
+        "st_reserved": 16,
+        "districts_paired": 2,
+        "seats_over_10pct": 1
+      },
+      "lok_sabha": {
+        "current": 17,
+        "simulated": 26,
+        "max_dev_pct": 11.79,
+        "mean_polsby_popper": 0.156,
+        "seats_over_10pct": 3,
+        "sc_reserved": 4,
+        "st_reserved": 2
+      },
+      "runtime_s": 657.8
+    },
+    "KA": {
+      "name": "Karnataka",
+      "population_2011": 50856334,
+      "units_from": "village polygons",
+      "units": 5671,
+      "real_village_share_pct": 79.1,
+      "assembly": {
+        "current": 224,
+        "simulated": 336,
+        "max_dev_pct": 9.86,
+        "mean_abs_dev_pct": 2.76,
+        "mean_polsby_popper": 0.19,
+        "sc_reserved": 61,
+        "st_reserved": 27,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 28,
+        "simulated": 42,
+        "max_dev_pct": 5.33,
+        "mean_polsby_popper": 0.092,
+        "seats_over_10pct": 0,
+        "sc_reserved": 8,
+        "st_reserved": 3
+      },
+      "runtime_s": 913.0
+    },
+    "GA": {
+      "name": "Goa",
+      "population_2011": 1458545,
+      "units_from": "village polygons",
+      "units": 1597,
+      "real_village_share_pct": 32.3,
+      "assembly": {
+        "current": 40,
+        "simulated": 60,
+        "max_dev_pct": 2.95,
+        "mean_abs_dev_pct": 1.24,
+        "mean_polsby_popper": 0.315,
+        "sc_reserved": 1,
+        "st_reserved": 6,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 2,
+        "simulated": 3,
+        "max_dev_pct": 0.56,
+        "mean_polsby_popper": 0.243,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 0
+      },
+      "runtime_s": 20.7
+    },
+    "LD": {
+      "name": "Lakshadweep",
+      "population_2011": 64473,
+      "units_from": "village polygons",
+      "units": 98,
+      "real_village_share_pct": 0.0,
+      "assembly": null,
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 19.17,
+        "mean_polsby_popper": 0.041,
+        "seats_over_10pct": 2,
+        "sc_reserved": 0,
+        "st_reserved": 2
+      },
+      "runtime_s": 0.4
+    },
+    "KL": {
+      "name": "Kerala",
+      "population_2011": 33406061,
+      "units_from": "village polygons",
+      "units": 2549,
+      "real_village_share_pct": 50.1,
+      "assembly": {
+        "current": 140,
+        "simulated": 210,
+        "max_dev_pct": 8.01,
+        "mean_abs_dev_pct": 2.47,
+        "mean_polsby_popper": 0.229,
+        "sc_reserved": 19,
+        "st_reserved": 3,
+        "districts_paired": 0,
+        "seats_over_10pct": 0
+      },
+      "lok_sabha": {
+        "current": 20,
+        "simulated": 30,
+        "max_dev_pct": 5.39,
+        "mean_polsby_popper": 0.159,
+        "seats_over_10pct": 0,
+        "sc_reserved": 3,
+        "st_reserved": 0
+      },
+      "runtime_s": 351.6
+    },
+    "TN": {
+      "name": "Tamil Nadu",
+      "population_2011": 67500298,
+      "units_from": "village polygons",
+      "units": 4933,
+      "real_village_share_pct": 54.7,
+      "assembly": {
+        "current": 234,
+        "simulated": 351,
+        "max_dev_pct": 21.42,
+        "mean_abs_dev_pct": 2.86,
+        "mean_polsby_popper": 0.208,
+        "sc_reserved": 71,
+        "st_reserved": 4,
+        "districts_paired": 0,
+        "seats_over_10pct": 7
+      },
+      "lok_sabha": {
+        "current": 39,
+        "simulated": 59,
+        "max_dev_pct": 11.41,
+        "mean_polsby_popper": 0.124,
+        "seats_over_10pct": 2,
+        "sc_reserved": 12,
+        "st_reserved": 1
+      },
+      "runtime_s": 978.7
+    },
+    "PY": {
+      "name": "Puducherry",
+      "population_2011": 1247953,
+      "units_from": "village polygons",
+      "units": 1017,
+      "real_village_share_pct": 21.9,
+      "assembly": {
+        "current": 30,
+        "simulated": 45,
+        "max_dev_pct": 36.55,
+        "mean_abs_dev_pct": 6.28,
+        "mean_polsby_popper": 0.359,
+        "sc_reserved": 7,
+        "st_reserved": 0,
+        "districts_paired": 1,
+        "seats_over_10pct": 10
+      },
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 0.13,
+        "mean_polsby_popper": 0.084,
+        "seats_over_10pct": 0,
+        "sc_reserved": 0,
+        "st_reserved": 0
+      },
+      "runtime_s": 34.1
+    },
+    "AN": {
+      "name": "Andaman and Nicobar Islands",
+      "population_2011": 380581,
+      "units_from": "village polygons",
+      "units": 922,
+      "real_village_share_pct": 44.6,
+      "assembly": null,
+      "lok_sabha": {
+        "current": 1,
+        "simulated": 2,
+        "max_dev_pct": 17.62,
+        "mean_polsby_popper": 0.012,
+        "seats_over_10pct": 2,
+        "sc_reserved": 0,
+        "st_reserved": 0
+      },
+      "runtime_s": 12.8
+    }
+  }
+}

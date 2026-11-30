@@ -1,0 +1,46 @@
+{
+  "state": "GJ",
+  "name": "Gujarat",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 165,
+    "current_pc": 26,
+    "model_ac": 273,
+    "model_pc": 39
+  },
+  "size_kb": {
+    "current_ac": 214,
+    "current_pc": 257,
+    "model_ac": 241,
+    "model_pc": 209
+  },
+  "simplify_m": {
+    "current_ac": 800,
+    "current_pc": 200,
+    "model_ac": 1200,
+    "model_pc": 500
+  },
+  "bounds": [
+    68.0935,
+    20.1194,
+    74.4765,
+    24.7123
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

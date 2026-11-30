@@ -1,0 +1,77 @@
+{
+  "$comment": "Seat counts and Census 2011 population per state/UT. Every figure carries a source id from `sources`. Run `npm run check:data` after editing.",
+  "asOf": "2026-11-29",
+  "sources": {
+    "census2011_pca": {
+      "title": "Census of India 2011, Primary Census Abstract (state totals)",
+      "publisher": "Office of the Registrar General & Census Commissioner, India",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/42915",
+      "status": "transcribed",
+      "note": "State totals transcribed, not yet machine-checked against the PCA state file. Jammu and Kashmir and Ladakh are split along the 2019 UT boundary (Leh + Kargil districts = Ladakh). Dadra and Nagar Haveli and Daman and Diu are summed."
+    },
+    "ls_seats_2024": {
+      "title": "Lok Sabha seats per state as in force for the 2024 general election (Delimitation Order 2008; J&K Delimitation Commission order 2022; Assam order 2023)",
+      "publisher": "Election Commission of India",
+      "url": "https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Lok_Sabha",
+      "status": "secondary",
+      "note": "Secondary source. Replace with the ECI orders before launch."
+    },
+    "vs_seats_current": {
+      "title": "Elected seats in each state/UT legislative assembly as currently delimited",
+      "publisher": "Election Commission of India",
+      "url": "https://en.wikipedia.org/wiki/List_of_constituencies_of_the_Lok_Sabha",
+      "status": "secondary",
+      "note": "Placeholder citation. Replace with each assembly's delimitation order. J&K counts the 90 elected seats only."
+    },
+    "bill_2026": {
+      "title": "Constitution (One Hundred and Thirty-Second Amendment) Bill, 2026 and Delimitation (Second) Bill, 2026, as reported",
+      "publisher": "The Wire, 28 Nov 2026",
+      "url": "https://m.thewire.in/article/politics/new-delimitation-linked-lok-sabha-expansion-bill-50-pc-increase-freeze-proportions",
+      "status": "press report",
+      "note": "Bill not yet passed. Uniform +50% per state, Lok Sabha cap 850, assembly cap 650. Rounding of odd counts not stated; this site rounds half up."
+    }
+  },
+  "states": [
+    {"code":"UP","name":{"en":"Uttar Pradesh","hi":"उत्तर प्रदेश"},"population2011":199812341,"lokSabha":80,"assembly":403,"tile":[5,2]},
+    {"code":"MH","name":{"en":"Maharashtra","hi":"महाराष्ट्र"},"population2011":112374333,"lokSabha":48,"assembly":288,"tile":[2,4]},
+    {"code":"BR","name":{"en":"Bihar","hi":"बिहार"},"population2011":104099452,"lokSabha":40,"assembly":243,"tile":[6,2]},
+    {"code":"WB","name":{"en":"West Bengal","hi":"पश्चिम बंगाल"},"population2011":91276115,"lokSabha":42,"assembly":294,"tile":[6,3]},
+    {"code":"MP","name":{"en":"Madhya Pradesh","hi":"मध्य प्रदेश"},"population2011":72626809,"lokSabha":29,"assembly":230,"tile":[3,3]},
+    {"code":"TN","name":{"en":"Tamil Nadu","hi":"तमिलनाडु"},"population2011":72147030,"lokSabha":39,"assembly":234,"tile":[4,6]},
+    {"code":"RJ","name":{"en":"Rajasthan","hi":"राजस्थान"},"population2011":68548437,"lokSabha":25,"assembly":200,"tile":[2,2]},
+    {"code":"KA","name":{"en":"Karnataka","hi":"कर्नाटक"},"population2011":61095297,"lokSabha":28,"assembly":224,"tile":[3,5]},
+    {"code":"GJ","name":{"en":"Gujarat","hi":"गुजरात"},"population2011":60439692,"lokSabha":26,"assembly":182,"tile":[2,3]},
+    {"code":"AP","name":{"en":"Andhra Pradesh","hi":"आंध्र प्रदेश"},"population2011":49386799,"lokSabha":25,"assembly":175,"tile":[4,5]},
+    {"code":"OD","name":{"en":"Odisha","hi":"ओडिशा"},"population2011":41974218,"lokSabha":21,"assembly":147,"tile":[4,4]},
+    {"code":"TS","name":{"en":"Telangana","hi":"तेलंगाना"},"population2011":35193978,"lokSabha":17,"assembly":119,"tile":[3,4]},
+    {"code":"KL","name":{"en":"Kerala","hi":"केरल"},"population2011":33406061,"lokSabha":20,"assembly":140,"tile":[3,6]},
+    {"code":"JH","name":{"en":"Jharkhand","hi":"झारखंड"},"population2011":32988134,"lokSabha":14,"assembly":81,"tile":[5,3]},
+    {"code":"AS","name":{"en":"Assam","hi":"असम"},"population2011":31205576,"lokSabha":14,"assembly":126,"tile":[8,3]},
+    {"code":"PB","name":{"en":"Punjab","hi":"पंजाब"},"population2011":27743338,"lokSabha":13,"assembly":117,"tile":[3,1]},
+    {"code":"CG","name":{"en":"Chhattisgarh","hi":"छत्तीसगढ़"},"population2011":25545198,"lokSabha":11,"assembly":90,"tile":[4,3]},
+    {"code":"HR","name":{"en":"Haryana","hi":"हरियाणा"},"population2011":25351462,"lokSabha":10,"assembly":90,"tile":[3,2]},
+    {"code":"DL","name":{"en":"Delhi","hi":"दिल्ली"},"population2011":16787941,"lokSabha":7,"assembly":70,"tile":[4,2]},
+    {"code":"JK","name":{"en":"Jammu and Kashmir","hi":"जम्मू और कश्मीर"},"population2011":12267013,"lokSabha":5,"assembly":90,"tile":[3,0]},
+    {"code":"UK","name":{"en":"Uttarakhand","hi":"उत्तराखंड"},"population2011":10086292,"lokSabha":5,"assembly":70,"tile":[5,1]},
+    {"code":"HP","name":{"en":"Himachal Pradesh","hi":"हिमाचल प्रदेश"},"population2011":6864602,"lokSabha":4,"assembly":68,"tile":[4,1]},
+    {"code":"TR","name":{"en":"Tripura","hi":"त्रिपुरा"},"population2011":3673917,"lokSabha":2,"assembly":60,"tile":[8,4]},
+    {"code":"ML","name":{"en":"Meghalaya","hi":"मेघालय"},"population2011":2966889,"lokSabha":2,"assembly":60,"tile":[7,4]},
+    {"code":"MN","name":{"en":"Manipur","hi":"मणिपुर"},"population2011":2855794,"lokSabha":2,"assembly":60,"tile":[9,4]},
+    {"code":"NL","name":{"en":"Nagaland","hi":"नागालैंड"},"population2011":1978502,"lokSabha":1,"assembly":60,"tile":[9,3]},
+    {"code":"GA","name":{"en":"Goa","hi":"गोवा"},"population2011":1458545,"lokSabha":2,"assembly":40,"tile":[2,5]},
+    {"code":"AR","name":{"en":"Arunachal Pradesh","hi":"अरुणाचल प्रदेश"},"population2011":1383727,"lokSabha":2,"assembly":60,"tile":[9,2]},
+    {"code":"PY","name":{"en":"Puducherry","hi":"पुडुचेरी"},"population2011":1247953,"lokSabha":1,"assembly":30,"tile":[5,6]},
+    {"code":"MZ","name":{"en":"Mizoram","hi":"मिज़ोरम"},"population2011":1097206,"lokSabha":1,"assembly":40,"tile":[8,5]},
+    {"code":"CH","name":{"en":"Chandigarh","hi":"चंडीगढ़"},"population2011":1055450,"lokSabha":1,"assembly":null,"tile":[2,1]},
+    {"code":"SK","name":{"en":"Sikkim","hi":"सिक्किम"},"population2011":610577,"lokSabha":1,"assembly":32,"tile":[7,2]},
+    {"code":"DN","name":{"en":"Dadra and Nagar Haveli and Daman and Diu","hi":"दादरा और नगर हवेली और दमन और दीव"},"population2011":586956,"lokSabha":2,"assembly":null,"tile":[1,3]},
+    {"code":"AN","name":{"en":"Andaman and Nicobar Islands","hi":"अंडमान और निकोबार द्वीप समूह"},"population2011":380581,"lokSabha":1,"assembly":null,"tile":[7,6]},
+    {"code":"LA","name":{"en":"Ladakh","hi":"लद्दाख"},"population2011":274289,"lokSabha":1,"assembly":null,"tile":[4,0]},
+    {"code":"LD","name":{"en":"Lakshadweep","hi":"लक्षद्वीप"},"population2011":64473,"lokSabha":1,"assembly":null,"tile":[1,6]}
+  ],
+  "fieldSources": {
+    "population2011": "census2011_pca",
+    "lokSabha": "ls_seats_2024",
+    "assembly": "vs_seats_current"
+  }
+}
