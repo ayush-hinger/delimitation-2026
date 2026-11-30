@@ -1,0 +1,46 @@
+{
+  "state": "TS",
+  "name": "Telangana",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 120,
+    "current_pc": 17,
+    "model_ac": 179,
+    "model_pc": 26
+  },
+  "size_kb": {
+    "current_ac": 242,
+    "current_pc": 243,
+    "model_ac": 228,
+    "model_pc": 248
+  },
+  "simplify_m": {
+    "current_ac": 200,
+    "current_pc": 60,
+    "model_ac": 500,
+    "model_pc": 120
+  },
+  "bounds": [
+    77.2358,
+    15.8364,
+    81.8114,
+    19.9169
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

@@ -38,11 +38,17 @@ order maps.
 
 ## 4. Model (pipeline/)
 
-Per state: apportion ACs to districts, draw ACs from villages/wards with GerryChain ReCom (±10%
-population, contiguous, compact, keep tehsils whole), group whole ACs into PCs, reserve SC/ST seats by
-share (Arts. 330, 332; Delimitation Act s.9). Haryana is done as a prototype; see
-`pipeline/METHOD.md` for rules, results and limits. Show the plan as *one* example; later, show the
-range across many plans.
+Per state: apportion assembly seats to districts, draw them from village or tehsil blocks with
+GerryChain ReCom (balanced, contiguous, compact, tehsils kept whole), group whole assembly seats
+into Lok Sabha seats, reserve ST then SC seats by share (Arts. 330, 332; Delimitation Act s.9).
+**All 36 states and union territories are modelled.** See `pipeline/METHOD.md` for the rules,
+outputs and limits, and `data/model-summary.json` for the per-state results. Show the plan as
+*one* example; later, show the range across many plans.
+
+Twelve states and UTs have no open village outlines (Maharashtra, Himachal, J&K, Ladakh, Sikkim,
+Arunachal, Nagaland, Manipur, Mizoram, Meghalaya, DNH&DD) and are drawn from tehsil blocks, which
+is coarser. Getting village outlines for them, and ward outlines anywhere, are the two biggest
+data wins left.
 
 ## 5. Web layers and tiles
 
@@ -53,13 +59,14 @@ illustrative`):
 current_ac  current_pc  model_ac  model_pc
 ```
 
-- Development: simplified GeoJSON at `public/data/sample/<state>/<layer>.geojson` +
-  `manifest.json`, built by `pipeline/src/build_web_data.py`.
+- Today: simplified GeoJSON at `public/data/sample/<state>/<layer>.geojson` + `manifest.json`,
+  built by `pipeline/src/build_web_data.py`, which simplifies each layer until it fits 260 KB so
+  the whole country can be served as static files.
 - Production: one PMTiles archive per state, `<state>.pmtiles`, with those four source-layers,
   built by the same script when `tippecanoe` is installed. Host on object storage (e.g. Cloudflare R2)
   with CORS and HTTP range requests, and set `NEXT_PUBLIC_TILES_BASE` to that folder.
-- Register a state as available in `src/lib/mapData.ts`. States not registered show labelled
-  placeholder shapes.
+- `pipeline/src/build_web_data.py` records what was built in `data/map-layers.json`, which
+  `src/lib/mapData.ts` reads. A state missing from that file shows labelled placeholder shapes.
 
 Layout on storage:
 

@@ -1,0 +1,42 @@
+{
+  "state": "AN",
+  "name": "Andaman and Nicobar Islands",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_pc": 1,
+    "model_ac": 2,
+    "model_pc": 2
+  },
+  "size_kb": {
+    "current_pc": 124,
+    "model_ac": 202,
+    "model_pc": 201
+  },
+  "simplify_m": {
+    "current_pc": 60,
+    "model_ac": 60,
+    "model_pc": 60
+  },
+  "bounds": [
+    92.2073,
+    6.7625,
+    94.2725,
+    13.6864
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

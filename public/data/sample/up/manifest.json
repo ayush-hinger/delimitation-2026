@@ -1,0 +1,46 @@
+{
+  "state": "UP",
+  "name": "Uttar Pradesh",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 403,
+    "current_pc": 80,
+    "model_ac": 605,
+    "model_pc": 120
+  },
+  "size_kb": {
+    "current_ac": 199,
+    "current_pc": 189,
+    "model_ac": 362,
+    "model_pc": 255
+  },
+  "simplify_m": {
+    "current_ac": 2000,
+    "current_pc": 800,
+    "model_ac": 2000,
+    "model_pc": 1200
+  },
+  "bounds": [
+    77.0928,
+    23.8703,
+    84.6347,
+    30.4061
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

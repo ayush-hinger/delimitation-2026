@@ -1,0 +1,46 @@
+{
+  "state": "AS",
+  "name": "Assam",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 133,
+    "current_pc": 14,
+    "model_ac": 189,
+    "model_pc": 21
+  },
+  "size_kb": {
+    "current_ac": 240,
+    "current_pc": 180,
+    "model_ac": 234,
+    "model_pc": 240
+  },
+  "simplify_m": {
+    "current_ac": 200,
+    "current_pc": 120,
+    "model_ac": 800,
+    "model_pc": 200
+  },
+  "bounds": [
+    89.6969,
+    24.1361,
+    96.0171,
+    27.9714
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

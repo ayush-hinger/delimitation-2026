@@ -37,8 +37,11 @@ per state (Lok Sabha 543 → 824 with round-half-up), drawn on Census 2011 popul
 - Fonts via `next/font` (self-hosted): Anek Latin/Devanagari for display, IBM Plex Sans (+Devanagari)
   for text, Plex Mono for labels.
 - Seat model in `src/lib/model.ts` (pure, unit-tested). Placeholder shapes in `src/lib/placeholderShapes.ts`.
-- Python pipeline in `pipeline/` (geopandas, GerryChain) builds boundaries; `pipeline/src/build_web_data.py`
-  turns its outputs into the web layers (GeoJSON sample + PMTiles via tippecanoe).
+- Python pipeline in `pipeline/` (geopandas, GerryChain) draws the modelled boundaries for all 36
+  states and UTs; `pipeline/src/build_web_data.py` turns its outputs into the web layers and writes
+  `data/map-layers.json`, which the site reads to know which states have real maps. Never hand-edit
+  `data/map-layers.json`, `data/model-summary.json` or anything under `public/data/sample/`: they
+  are pipeline output. Re-run the pipeline instead (`pipeline/README.md`).
 
 ## Commands
 

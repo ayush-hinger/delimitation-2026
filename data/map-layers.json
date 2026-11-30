@@ -1,0 +1,577 @@
+{
+  "$comment": "States whose map layers are built, written by pipeline/src/build_web_data.py. src/lib/mapData.ts reads this to decide which states show real outlines.",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "states": {
+    "AN": {
+      "name": "Andaman and Nicobar Islands",
+      "bounds": [
+        92.2073,
+        6.7625,
+        94.2725,
+        13.6864
+      ],
+      "counts": {
+        "current_pc": 1,
+        "model_ac": 2,
+        "model_pc": 2
+      },
+      "units_from": "village polygons"
+    },
+    "AP": {
+      "name": "Andhra Pradesh",
+      "bounds": [
+        76.7606,
+        12.6237,
+        84.7646,
+        19.1657
+      ],
+      "counts": {
+        "current_ac": 175,
+        "current_pc": 25,
+        "model_ac": 263,
+        "model_pc": 38
+      },
+      "units_from": "village polygons"
+    },
+    "AR": {
+      "name": "Arunachal Pradesh",
+      "bounds": [
+        91.5465,
+        26.6508,
+        97.4115,
+        29.4617
+      ],
+      "counts": {
+        "current_ac": 61,
+        "current_pc": 2,
+        "model_ac": 90,
+        "model_pc": 3
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "AS": {
+      "name": "Assam",
+      "bounds": [
+        89.6969,
+        24.1361,
+        96.0171,
+        27.9714
+      ],
+      "counts": {
+        "current_ac": 133,
+        "current_pc": 14,
+        "model_ac": 189,
+        "model_pc": 21
+      },
+      "units_from": "village polygons"
+    },
+    "BR": {
+      "name": "Bihar",
+      "bounds": [
+        83.3233,
+        24.286,
+        88.2926,
+        27.5216
+      ],
+      "counts": {
+        "current_ac": 243,
+        "current_pc": 40,
+        "model_ac": 365,
+        "model_pc": 60
+      },
+      "units_from": "village polygons"
+    },
+    "CG": {
+      "name": "Chhattisgarh",
+      "bounds": [
+        80.2443,
+        17.7824,
+        84.3962,
+        24.1062
+      ],
+      "counts": {
+        "current_ac": 90,
+        "current_pc": 11,
+        "model_ac": 135,
+        "model_pc": 17
+      },
+      "units_from": "village polygons"
+    },
+    "CH": {
+      "name": "Chandigarh",
+      "bounds": [
+        76.705,
+        30.6673,
+        76.8489,
+        30.7952
+      ],
+      "counts": {
+        "current_pc": 1,
+        "model_ac": 2,
+        "model_pc": 2
+      },
+      "units_from": "village polygons"
+    },
+    "DL": {
+      "name": "Delhi",
+      "bounds": [
+        76.8387,
+        28.4045,
+        77.3437,
+        28.8833
+      ],
+      "counts": {
+        "current_ac": 70,
+        "current_pc": 7,
+        "model_ac": 105,
+        "model_pc": 11
+      },
+      "units_from": "village polygons"
+    },
+    "DN": {
+      "name": "Dadra and Nagar Haveli and Daman and Diu",
+      "bounds": [
+        70.8709,
+        20.0476,
+        73.2181,
+        20.743
+      ],
+      "counts": {
+        "current_pc": 2,
+        "model_ac": 3,
+        "model_pc": 3
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "GA": {
+      "name": "Goa",
+      "bounds": [
+        73.6754,
+        14.9006,
+        74.336,
+        15.8012
+      ],
+      "counts": {
+        "current_ac": 40,
+        "current_pc": 2,
+        "model_ac": 60,
+        "model_pc": 3
+      },
+      "units_from": "village polygons"
+    },
+    "GJ": {
+      "name": "Gujarat",
+      "bounds": [
+        68.0935,
+        20.1194,
+        74.4765,
+        24.7123
+      ],
+      "counts": {
+        "current_ac": 165,
+        "current_pc": 26,
+        "model_ac": 273,
+        "model_pc": 39
+      },
+      "units_from": "village polygons"
+    },
+    "HP": {
+      "name": "Himachal Pradesh",
+      "bounds": [
+        75.594,
+        30.3773,
+        79.0104,
+        33.2569
+      ],
+      "counts": {
+        "current_ac": 68,
+        "current_pc": 4,
+        "model_ac": 102,
+        "model_pc": 6
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "HR": {
+      "name": "Haryana",
+      "bounds": [
+        74.4737,
+        27.6526,
+        77.6042,
+        30.9294
+      ],
+      "counts": {
+        "current_ac": 90,
+        "current_pc": 10,
+        "model_ac": 135,
+        "model_pc": 15
+      },
+      "units_from": "village polygons"
+    },
+    "JH": {
+      "name": "Jharkhand",
+      "bounds": [
+        83.3298,
+        21.9701,
+        87.9626,
+        25.3491
+      ],
+      "counts": {
+        "current_ac": 95,
+        "current_pc": 14,
+        "model_ac": 122,
+        "model_pc": 21
+      },
+      "units_from": "village polygons"
+    },
+    "JK": {
+      "name": "Jammu and Kashmir",
+      "bounds": [
+        72.5288,
+        32.2762,
+        80.327,
+        37.0776
+      ],
+      "counts": {
+        "current_ac": 107,
+        "current_pc": 6,
+        "model_ac": 135,
+        "model_pc": 8
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "KA": {
+      "name": "Karnataka",
+      "bounds": [
+        74.0857,
+        11.5947,
+        78.5879,
+        18.4778
+      ],
+      "counts": {
+        "current_ac": 225,
+        "current_pc": 28,
+        "model_ac": 336,
+        "model_pc": 42
+      },
+      "units_from": "village polygons"
+    },
+    "KL": {
+      "name": "Kerala",
+      "bounds": [
+        74.8677,
+        8.2925,
+        77.4124,
+        12.7958
+      ],
+      "counts": {
+        "current_ac": 141,
+        "current_pc": 20,
+        "model_ac": 210,
+        "model_pc": 30
+      },
+      "units_from": "village polygons"
+    },
+    "LA": {
+      "name": "Ladakh",
+      "bounds": [
+        72.5288,
+        32.3376,
+        80.327,
+        37.0776
+      ],
+      "counts": {
+        "current_pc": 1,
+        "model_ac": 2,
+        "model_pc": 2
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "LD": {
+      "name": "Lakshadweep",
+      "bounds": [
+        72.1648,
+        8.264,
+        73.7018,
+        11.7039
+      ],
+      "counts": {
+        "current_pc": 1,
+        "model_ac": 2,
+        "model_pc": 2
+      },
+      "units_from": "village polygons"
+    },
+    "MH": {
+      "name": "Maharashtra",
+      "bounds": [
+        72.6546,
+        15.6065,
+        80.8982,
+        22.0302
+      ],
+      "counts": {
+        "current_ac": 288,
+        "current_pc": 48,
+        "model_ac": 432,
+        "model_pc": 72
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "ML": {
+      "name": "Meghalaya",
+      "bounds": [
+        89.814,
+        25.0301,
+        92.8029,
+        26.1193
+      ],
+      "counts": {
+        "current_ac": 60,
+        "current_pc": 2,
+        "model_ac": 90,
+        "model_pc": 3
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "MN": {
+      "name": "Manipur",
+      "bounds": [
+        92.9705,
+        23.8329,
+        94.7447,
+        25.6918
+      ],
+      "counts": {
+        "current_ac": 68,
+        "current_pc": 2,
+        "model_ac": 90,
+        "model_pc": 3
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "MP": {
+      "name": "Madhya Pradesh",
+      "bounds": [
+        74.0292,
+        21.0706,
+        82.8116,
+        26.8694
+      ],
+      "counts": {
+        "current_ac": 226,
+        "current_pc": 29,
+        "model_ac": 345,
+        "model_pc": 44
+      },
+      "units_from": "village polygons"
+    },
+    "MZ": {
+      "name": "Mizoram",
+      "bounds": [
+        92.2603,
+        21.9412,
+        93.4362,
+        24.5212
+      ],
+      "counts": {
+        "current_ac": 40,
+        "current_pc": 1,
+        "model_ac": 60,
+        "model_pc": 2
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "NL": {
+      "name": "Nagaland",
+      "bounds": [
+        93.3267,
+        25.1986,
+        95.2425,
+        27.0355
+      ],
+      "counts": {
+        "current_ac": 60,
+        "current_pc": 1,
+        "model_ac": 90,
+        "model_pc": 2
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "OD": {
+      "name": "Odisha",
+      "bounds": [
+        81.3885,
+        17.8125,
+        87.4859,
+        22.5675
+      ],
+      "counts": {
+        "current_ac": 147,
+        "current_pc": 21,
+        "model_ac": 221,
+        "model_pc": 32
+      },
+      "units_from": "village polygons"
+    },
+    "PB": {
+      "name": "Punjab",
+      "bounds": [
+        73.8798,
+        29.5433,
+        76.9417,
+        32.5113
+      ],
+      "counts": {
+        "current_ac": 117,
+        "current_pc": 13,
+        "model_ac": 176,
+        "model_pc": 20
+      },
+      "units_from": "village polygons"
+    },
+    "PY": {
+      "name": "Puducherry",
+      "bounds": [
+        75.5266,
+        10.8274,
+        82.3138,
+        16.7608
+      ],
+      "counts": {
+        "current_ac": 30,
+        "current_pc": 1,
+        "model_ac": 45,
+        "model_pc": 2
+      },
+      "units_from": "village polygons"
+    },
+    "RJ": {
+      "name": "Rajasthan",
+      "bounds": [
+        69.4848,
+        23.0586,
+        78.2718,
+        30.1983
+      ],
+      "counts": {
+        "current_ac": 201,
+        "current_pc": 25,
+        "model_ac": 300,
+        "model_pc": 38
+      },
+      "units_from": "village polygons"
+    },
+    "SK": {
+      "name": "Sikkim",
+      "bounds": [
+        88.0135,
+        27.0794,
+        88.9201,
+        28.1289
+      ],
+      "counts": {
+        "current_ac": 38,
+        "current_pc": 1,
+        "model_ac": 48,
+        "model_pc": 2
+      },
+      "units_from": "sub-district (tehsil) polygons: this state has no village polygons"
+    },
+    "TN": {
+      "name": "Tamil Nadu",
+      "bounds": [
+        76.233,
+        8.0763,
+        80.3468,
+        13.5653
+      ],
+      "counts": {
+        "current_ac": 235,
+        "current_pc": 39,
+        "model_ac": 351,
+        "model_pc": 59
+      },
+      "units_from": "village polygons"
+    },
+    "TR": {
+      "name": "Tripura",
+      "bounds": [
+        91.1486,
+        22.9449,
+        92.3365,
+        24.5282
+      ],
+      "counts": {
+        "current_ac": 60,
+        "current_pc": 2,
+        "model_ac": 90,
+        "model_pc": 3
+      },
+      "units_from": "village polygons"
+    },
+    "TS": {
+      "name": "Telangana",
+      "bounds": [
+        77.2358,
+        15.8364,
+        81.8114,
+        19.9169
+      ],
+      "counts": {
+        "current_ac": 120,
+        "current_pc": 17,
+        "model_ac": 179,
+        "model_pc": 26
+      },
+      "units_from": "village polygons"
+    },
+    "UK": {
+      "name": "Uttarakhand",
+      "bounds": [
+        77.5732,
+        28.7225,
+        81.0412,
+        31.4671
+      ],
+      "counts": {
+        "current_ac": 70,
+        "current_pc": 5,
+        "model_ac": 105,
+        "model_pc": 8
+      },
+      "units_from": "village polygons"
+    },
+    "UP": {
+      "name": "Uttar Pradesh",
+      "bounds": [
+        77.0928,
+        23.8703,
+        84.6347,
+        30.4061
+      ],
+      "counts": {
+        "current_ac": 403,
+        "current_pc": 80,
+        "model_ac": 605,
+        "model_pc": 120
+      },
+      "units_from": "village polygons"
+    },
+    "WB": {
+      "name": "West Bengal",
+      "bounds": [
+        85.8198,
+        21.4837,
+        89.8799,
+        27.2207
+      ],
+      "counts": {
+        "current_ac": 294,
+        "current_pc": 42,
+        "model_ac": 441,
+        "model_pc": 63
+      },
+      "units_from": "village polygons"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "state": "CG",
+  "name": "Chhattisgarh",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 90,
+    "current_pc": 11,
+    "model_ac": 135,
+    "model_pc": 17
+  },
+  "size_kb": {
+    "current_ac": 217,
+    "current_pc": 181,
+    "model_ac": 205,
+    "model_pc": 242
+  },
+  "simplify_m": {
+    "current_ac": 320,
+    "current_pc": 120,
+    "model_ac": 800,
+    "model_pc": 200
+  },
+  "bounds": [
+    80.2443,
+    17.7824,
+    84.3962,
+    24.1062
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

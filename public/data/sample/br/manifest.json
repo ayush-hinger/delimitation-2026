@@ -1,0 +1,46 @@
+{
+  "state": "BR",
+  "name": "Bihar",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 243,
+    "current_pc": 40,
+    "model_ac": 365,
+    "model_pc": 60
+  },
+  "size_kb": {
+    "current_ac": 222,
+    "current_pc": 194,
+    "model_ac": 252,
+    "model_pc": 225
+  },
+  "simplify_m": {
+    "current_ac": 800,
+    "current_pc": 320,
+    "model_ac": 1200,
+    "model_pc": 500
+  },
+  "bounds": [
+    83.3233,
+    24.286,
+    88.2926,
+    27.5216
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "state": "OD",
+  "name": "Odisha",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 147,
+    "current_pc": 21,
+    "model_ac": 221,
+    "model_pc": 32
+  },
+  "size_kb": {
+    "current_ac": 186,
+    "current_pc": 208,
+    "model_ac": 226,
+    "model_pc": 184
+  },
+  "simplify_m": {
+    "current_ac": 800,
+    "current_pc": 200,
+    "model_ac": 1200,
+    "model_pc": 500
+  },
+  "bounds": [
+    81.3885,
+    17.8125,
+    87.4859,
+    22.5675
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

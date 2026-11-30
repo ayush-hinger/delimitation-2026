@@ -1,0 +1,46 @@
+{
+  "state": "AP",
+  "name": "Andhra Pradesh",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 175,
+    "current_pc": 25,
+    "model_ac": 263,
+    "model_pc": 38
+  },
+  "size_kb": {
+    "current_ac": 201,
+    "current_pc": 232,
+    "model_ac": 222,
+    "model_pc": 244
+  },
+  "simplify_m": {
+    "current_ac": 800,
+    "current_pc": 200,
+    "model_ac": 1200,
+    "model_pc": 320
+  },
+  "bounds": [
+    76.7606,
+    12.6237,
+    84.7646,
+    19.1657
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

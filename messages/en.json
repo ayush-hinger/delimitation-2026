@@ -91,7 +91,7 @@
   "navSources": "Sources",
   "mapLoading": "Loading map…",
   "mapSample": "Sample data",
-  "mapSampleNote": "Real Haryana outlines from open data. The projected map is one illustrative plan from our model, with placeholder seat names. Not official.",
+  "mapSampleNote": "Current outlines come from open data. The projected map is one illustrative plan from our model, with placeholder seat names. Not official.",
   "mapLevelAc": "Assembly seats",
   "mapLevelPc": "Lok Sabha seats",
   "mapLegendSc": "Reserved SC",
@@ -108,5 +108,8 @@
   "notFound": "Page not found",
   "backHome": "Back to the overview",
   "stateTitle": "{state}: today and an illustrative new map",
-  "stateDesc": "{state} has {a} Lok Sabha seats today. Under a uniform +50% rule on Census 2011 population it would have {b}. Illustrative simulation, not official."
+  "stateDesc": "{state} has {a} Lok Sabha seats today. Under a uniform +50% rule on Census 2011 population it would have {b}. Illustrative simulation, not official.",
+  "mapCoarseNote": "This state has no open village outlines, so the model draws seats from tehsil blocks. That is coarser than elsewhere.",
+  "noModelForRule": "The modelled map is drawn for the uniform +50% rule only. Switch back to see it.",
+  "noAcLayer": "This union territory has no legislative assembly, so there are no assembly seats to show."
 }

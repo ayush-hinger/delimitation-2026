@@ -9,7 +9,7 @@ import { PlaceholderMap } from "./PlaceholderMap";
 import { usePeople } from "./usePeople";
 import { createCameraSync } from "@/lib/cameraSync";
 import { BY_CODE, seatsToday, stateName } from "@/lib/states";
-import { layerFor, mapDataFor } from "@/lib/mapData";
+import { hasLayer, layerFor, mapDataFor } from "@/lib/mapData";
 import { formatPct, signed } from "@/lib/format";
 
 // MapLibre is ~200 KB gzipped: load it only when a state with real outlines is shown.
@@ -34,6 +34,10 @@ export function Explorer() {
   const b = model.seats[s.code];
   const pop = s.population2011;
   const mapData = useMemo(() => mapDataFor(s.code), [s.code]);
+  // A state only shows a real map for a chamber whose layer was built (UTs have no assembly layer).
+  const showCurrent = mapData != null && hasLayer(s.code, "current", chamber);
+  const showModel = mapData != null && hasLayer(s.code, "model", chamber) && rule === "uniform";
+  const coarse = mapData?.unitsFrom?.startsWith("sub-district") ?? false;
   const sync = useMemo(() => createCameraSync(), [s.code, chamber]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const options = [...model.list].sort((x, y) => stateName(x, locale).localeCompare(stateName(y, locale), locale));
@@ -105,7 +109,7 @@ export function Explorer() {
         <div className="maps" data-view={view}>
           <article className="mapcard now">
             <header><h3>{t("today")}</h3><span className="cnt">{a} {t("seatsWord")}</span></header>
-            {mapData ? (
+            {mapData && showCurrent ? (
               <ConstituencyMap key={`now-${s.code}-${chamber}`} data={mapData} layer={layerFor("current", chamber)} kind="current" sync={sync} label={`${t("today")}: ${a} ${t("seatsWord")}`} />
             ) : (
               <PlaceholderMap code={s.code} n={a} kind="now" population={pop} />
@@ -113,7 +117,7 @@ export function Explorer() {
           </article>
           <article className="mapcard proj">
             <header><h3>{t("projected")}</h3><span className="cnt">{b} {t("seatsWord")}</span></header>
-            {mapData && rule === "uniform" ? (
+            {showModel ? (
               <ConstituencyMap key={`proj-${s.code}-${chamber}`} data={mapData} layer={layerFor("model", chamber)} kind="model" sync={sync} label={`${t("projected")}: ${b} ${t("seatsWord")}`} />
             ) : (
               <PlaceholderMap code={s.code} n={b} kind="proj" population={pop} />
@@ -121,14 +125,14 @@ export function Explorer() {
           </article>
         </div>
 
-        {mapData ? (
+        {showCurrent || showModel ? (
           <>
             <div className="map-legend" style={{ marginTop: 12 }}>
               <span><i className="sw" style={{ background: "var(--n2)" }} />{t("mapLegendGen")}</span>
               <span><i className="sw" style={{ background: "var(--sc)" }} />{t("mapLegendSc")}</span>
               <span><i className="sw" style={{ background: "var(--st)" }} />{t("mapLegendSt")}</span>
             </div>
-            <p className="ph-note"><span className="pill" style={{ background: "var(--muted)" }}>{t("mapSample")}</span><span>{t("mapSampleNote")}</span></p>
+            <p className="ph-note"><span className="pill" style={{ background: "var(--muted)" }}>{t("mapSample")}</span><span>{t("mapSampleNote")}{coarse ? ` ${t("mapCoarseNote")}` : ""}</span></p>
           </>
         ) : (
           <p className="ph-note"><span className="pill" style={{ background: "var(--muted)" }}>{t("phPill")}</span><span>{t("phNote")}</span></p>

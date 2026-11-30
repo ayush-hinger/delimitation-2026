@@ -1,0 +1,46 @@
+{
+  "state": "KL",
+  "name": "Kerala",
+  "label": "ILLUSTRATIVE SIMULATION - not an official or predicted delimitation",
+  "seed": 2026,
+  "layers": {
+    "current_ac": "current_ac.geojson",
+    "current_pc": "current_pc.geojson",
+    "model_ac": "model_ac.geojson",
+    "model_pc": "model_pc.geojson"
+  },
+  "counts": {
+    "current_ac": 141,
+    "current_pc": 20,
+    "model_ac": 210,
+    "model_pc": 30
+  },
+  "size_kb": {
+    "current_ac": 182,
+    "current_pc": 159,
+    "model_ac": 249,
+    "model_pc": 201
+  },
+  "simplify_m": {
+    "current_ac": 320,
+    "current_pc": 120,
+    "model_ac": 320,
+    "model_pc": 120
+  },
+  "bounds": [
+    74.8677,
+    8.2925,
+    77.4124,
+    12.7958
+  ],
+  "units_from": "village polygons",
+  "sources": {
+    "current": "datta07/INDIAN-SHAPEFILES (Census-2011 coded; derived from DataMeet / Survey of India layers)",
+    "model": "pipeline/src/run_state.py, GerryChain ReCom on Census 2011 population; see pipeline/METHOD.md"
+  },
+  "caveats": [
+    "Simulated seat names are placeholders taken from the largest tehsil or district.",
+    "Population inside a tehsil is partly modelled; see METHOD.md 'Limits'.",
+    "Geometry simplified for the web; see simplify_m (metres)."
+  ]
+}

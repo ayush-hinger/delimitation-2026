@@ -1,80 +1,129 @@
-# Haryana redistricting prototype: method, assumptions and limits
+# Modelling India's proposed delimitation: method, assumptions and limits
 
 > **Illustrative simulation, not an official or predicted delimitation.** The Delimitation
-> Commission will make the real boundaries. This prototype shows *one* defensible way
-> to draw them so the method can be inspected, criticised and improved.
+> Commission will draw the real boundaries. This pipeline shows *one* defensible way to draw them,
+> for every state and union territory, so the method can be inspected, criticised and improved.
 
-![Current vs simulated constituencies](outputs/haryana_current_vs_simulated.png)
+## What it models
 
-## Why Haryana
+The proposal in front of Parliament raises every state's seats by half and freezes each state's
+share of the Lok Sabha. So the only question left is where the lines inside a state fall. For each
+state the pipeline:
 
-- It is mid-sized: 90 Assembly seats (ACs) and 10 Lok Sabha seats (PCs) today. With a uniform 50% increase that becomes **135 ACs and 15 PCs**. Each PC still holds exactly 9 ACs, as it does today.
-- Open data covers it well. There are Census-2011-coded village polygons (6,839), the Census 2011 town, village and ward population tables for all 21 districts, and today's AC and PC boundaries.
-- It has a sizeable SC population (20.2%) and no Scheduled Tribes, so the reservation rule can be tested without the extra ST step.
+1. takes today's seat counts from `data/states.json` (the same file the website reads),
+2. multiplies them by 1.5 and rounds half up (the bill does not state a rounding rule),
+3. draws that many assembly seats from Census 2011 population, inside 2011 district lines, and
+4. groups whole assembly seats into Lok Sabha seats.
+
+Across the country that is **543 → 824 Lok Sabha seats** and **4,123 → 6,185 assembly seats**,
+both inside the caps of 850 and 650 in the bill.
 
 ## The rules the algorithm follows
 
 | Rule | Where it comes from | How it is applied |
 |---|---|---|
-| Seats = current x 1.5 | The proposal described by the user | 90 → 135 ACs, 10 → 15 PCs |
-| Equal population per seat | Delimitation Act 2002, s.9(1)(a); 2008 Commission used ±10% of state average for ACs | ACs end up within **±9.7%** of the state average (mean deviation 3.6%). PCs end up within **±7.1%**. |
-| ACs inside districts | 2008 Commission guideline: ACs should not cross district lines | Seats are apportioned to the 21 districts of 2011 first. **No AC crosses a district line.** |
-| PCs made of whole ACs | s.9(1)(b) | Each PC is exactly 9 whole, adjacent ACs |
-| Contiguity | s.9(1)(e) "geographically compact areas" | Every AC and PC is one connected piece (enforced by the algorithm) |
+| Seats = current x 1.5 | The bill, as reported | Rounded half up, per state, for both houses |
+| Equal population per seat | Delimitation Act 2002, s.9(1)(a); the 2008 Commission used ±10% of the state average | Seats are balanced inside each district to ±2.5% of that district's average, relaxed step by step only where no balanced plan exists |
+| Seats inside districts | 2008 Commission guideline | No assembly seat crosses a 2011 district line, except that a district whose whole-seat average cannot get within 9% of the state average (small districts with 2 to 4 seats, or too small for one seat) is paired with its smallest neighbour and the seats re-apportioned. The 2008 Commission also crossed district lines where it had to |
+| Lok Sabha seats made of whole assembly seats | s.9(1)(b) | Assembly seats are drawn first, then grouped |
+| Contiguity | s.9(1)(e) | Every seat is one connected piece, enforced by the algorithm |
 | Compactness, physical features, admin units | s.9(1)(e) | The optimiser rewards short boundaries and keeping tehsils whole |
-| SC/ST reservation | Arts. 330 and 332; s.9(1)(c)-(d) | SC seats = SC share x seats: **27 of 135 ACs** (17 of 90 today) and **3 of 15 PCs** (2 of 10 today). ST = 0. |
+| SC/ST reservation | Arts. 330 and 332; s.9(1)(c)-(d) | ST seats then SC seats = share of state population x seats, apportioned to districts by SC/ST population and placed on the seats with the highest share. A seat is reserved for one or neither |
 
 ## Pipeline
 
-1. **Building blocks** (`src/prepare_units.py`). Units are village polygons. Areas no village covers, such as towns and unmapped land, become extra "gap" units. Any unit holding more than 15,000 people is cut into grid cells so no single unit is a big share of a seat. That gives 8,090 units, joined into an adjacency graph (two units are neighbours if they lie within 25 m of each other).
-2. **Population** (see limits below). A village polygon whose census code matches gets its **real 2011 population and SC count** (6,399 of 6,836 polygons, about 60% of people). Everything else the census reports for a tehsil, mainly all urban wards plus villages the shapefile lacks, is spread over that tehsil's unmatched town and gap units by area. Villages plus wards add up **exactly** to all 74 tehsil totals, the district totals and the state SC total.
-3. **Seats per district.** The 135 ACs are first apportioned by largest remainder on 2011 district population. Single seats are then moved between districts while that lowers the worst district average deviation. For example, Palwal moves from 5 to 6 seats and Faridabad from 10 to 9.
-4. **ACs inside each district** (`src/redistrict.py`). A random spanning-tree split (GerryChain `recursive_tree_part`) gives a contiguous plan with every AC within ±2.5% of the district average. A ReCom Markov chain then runs 1,500 steps, and the best plan it sees is kept. The score is the number of boundary edges (fewer means more compact) plus 4 x the number of extra tehsil splits.
-5. **PCs.** The 135 ACs form their own graph. They are split into 15 connected groups of exactly 9 ACs and improved by 8,000 ReCom steps. The score is 100 x total population deviation + 2 x boundary edges + 6 x each extra district split across PCs.
-6. **Reservation.** SC ACs are apportioned to districts by SC population. In each district the ACs with the highest SC share are reserved. SC PCs are the 3 PCs with the highest SC share.
-7. **Numbering and names.** Seats are numbered north to south. Each AC is named after the tehsil that holds most of its people, and each PC after its largest district. These are placeholders only.
+Run `src/run_all.sh` (all states, three at a time) or `python src/run_state.py <CODE>`.
 
-The run is deterministic: the seed is 2026, and re-running gives the same plan.
+1. **Building blocks** (`src/build_units.py`). Units are Census-2011 village polygons where the
+   open data has them, and sub-district (tehsil) polygons where it does not. Area inside a tehsil
+   that no village polygon covers (towns, missing villages) becomes a "gap" unit. A unit holding
+   more than one twelfth of a seat is cut into grid cells; where a state has far more polygons than
+   it needs, neighbouring villages inside one tehsil are merged into blocks of about that size.
+   Blocks never cross a tehsil. Units within 25 m of each other are neighbours, and islands are
+   attached to the nearest unit so the graph is connected.
+2. **Population** (`src/census.py`). Every village polygon whose census code matches a Census 2011
+   PCA village row gets that row's real total, SC and ST counts. Whatever the census says about a
+   tehsil that is not on a matched polygon (urban wards, unmatched villages) is spread over that
+   tehsil's other units in proportion to area. **Tehsil, district and state totals are exact; the
+   detail inside a tehsil is partly modelled.** Each state's `metrics.json` reports the share of its
+   people sitting on a real matched village polygon.
+3. **Seats per district.** Largest-remainder apportionment on 2011 district population, then single
+   seats are moved between districts while that lowers the worst district-average deviation.
+4. **Assembly seats** (`src/run_state.py`). Inside each district a random spanning-tree split
+   (GerryChain `recursive_tree_part`) gives a contiguous, balanced plan; a ReCom Markov chain of
+   1,500 steps then improves it. The score is the number of boundary edges (fewer is more compact)
+   plus 4 x the number of extra tehsil splits.
+5. **Lok Sabha seats.** The assembly seats form their own graph and are split into contiguous,
+   population-balanced groups by 4,000 ReCom steps. The score is 100 x total population deviation
+   plus 2 x boundary edges plus 6 x each extra district split. Union territories with no assembly
+   get their Lok Sabha seats drawn straight from the units.
+6. **Reservation.** As in the table above.
+7. **Numbering and names.** Seats are numbered north to south. Each assembly seat is named after
+   the tehsil holding most of its people and each Lok Sabha seat after its largest district.
+   **These names are placeholders.**
 
-## Results (seed 2026)
+Every run is deterministic: the seed is 2026.
 
-| | Today | Simulated |
-|---|---|---|
-| ACs | 90 (17 SC) | 135 (27 SC) |
-| AC max population deviation | n/a (2001 census) | ±9.7% |
-| AC mean Polsby-Popper compactness | 0.318 | 0.305 |
-| ACs crossing a district line | n/a | 0 |
-| ACs lying entirely inside one tehsil | n/a | 51 of 135 |
-| PCs | 10 (2 SC) | 15 (3 SC) |
-| PC max population deviation | n/a | ±7.1% |
-| PC mean Polsby-Popper compactness | 0.197 | 0.212 |
+## Outputs
 
-Full tables: `outputs/simulated_ac.csv`, `outputs/simulated_pc.csv`, `outputs/metrics.json`. Shapes: `outputs/simulated_ac.geojson` and `outputs/simulated_pc.geojson`. Village to seat lookup: `outputs/unit_assignment.csv`.
+Per state, in `outputs/states/<CODE>/`: `metrics.json`, `simulated_ac.csv`, `simulated_pc.csv`,
+`simulated_ac.geojson`, `simulated_pc.geojson` and today's `current_ac.geojson` /
+`current_pc.geojson`. `src/summarise.py` collects them into `outputs/all_india.json` and
+`../data/model-summary.json`. `src/build_web_data.py` writes the simplified layers the website
+reads into `../public/data/sample/<code>/` and records what exists in `../data/map-layers.json`.
+
+`outputs/haryana_current_vs_simulated.png` is a worked example: Haryana's 90 assembly seats today
+next to the 135 the model draws.
 
 ## Limits (read before publishing anything)
 
-1. **City populations are placed by area, not by ward.** Village counts are real, but the census ward tables have no ward polygons. The 8.8 million urban people (Faridabad, Gurgaon, Rohtak and others) and some unmatched villages (about 40% of the state's population) are spread by land area over each tehsil's town and gap units. That blurs where inside a city the people live, which matters most for the Faridabad and Gurgaon seats. Totals are exact for every tehsil and district. Ward polygons (for example from municipal sources) would fix this.
-2. **SC counts follow the same split.** Real village SC counts are used where villages match. Urban SC counts are spread like urban population, so *which* city seats are reserved is approximate. The *number* of SC seats per district is sound.
-3. **Towns can be split.** They sit inside "gap" units or grid cells, and real delimitation avoids splitting a municipal ward.
-3b. **Faridabad needed a looser tolerance.** One district (Faridabad) could not be balanced at ±2.5% around its district average, so it uses ±3%. The state-wide worst case is still within ±10%.
-4. **Districts as of 2011.** Charkhi Dadri (created 2016) is treated as part of Bhiwani. A real commission would probably use current districts.
-5. **One plan out of many.** ReCom can produce thousands of equally valid plans. A public site should show this plan as *one example*, and ideally show the range, for example how often each village lands in an SC seat across 1,000 plans.
-6. **The legislation is not final.** The uniform-50% rule and the use of the 2011 census are assumptions from the brief. They are not enacted law.
+1. **Twelve states and union territories have no open village outlines.** Maharashtra, Himachal
+   Pradesh, Jammu and Kashmir, Ladakh, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram,
+   Meghalaya, Dadra and Nagar Haveli and Daman and Diu are drawn from tehsil blocks instead, which
+   is coarser: a seat boundary there follows a grid cell, not a village. The website says so on
+   those states. Each state's `metrics.json` records `units_from`.
+2. **Population inside a tehsil is partly modelled.** Urban wards have no polygons anywhere, so
+   town population is spread by area. That understates dense neighbourhoods and overstates empty
+   land inside the same tehsil. Fixing it needs ward boundaries, which are not openly published.
+3. **Towns can be split.** Real delimitation never splits a municipal ward; this pipeline can,
+   because ward polygons are missing.
+4. **Districts as of 2011.** Districts created since (Charkhi Dadri, and many others) are treated
+   as part of their 2011 parent. A real commission would use today's districts.
+5. **One plan out of many.** ReCom can produce thousands of equally valid plans. The site shows
+   this plan as *one example*. Showing the range across many plans would be better.
+6. **The legislation is not final.** The uniform +50% rule, the use of the 2011 census and the
+   rounding rule are assumptions. They are not enacted law.
+7. **Current boundaries carry their source's errors.** Assam (2023) and Jammu and Kashmir (2022)
+   were redrawn after the source layers were made, and Arunachal, Manipur, Nagaland and Jharkhand
+   never received 2008 orders. Those states' "today" maps need replacing with ECI exports.
 
 ## Reproduce
 
 ```bash
 pip install -r requirements.txt
-src/fetch_data.sh /tmp/dl   # boundary polygons; census workbooks are already in data/census_pca_tv/
-python src/prepare_units.py /tmp/dl
-python src/redistrict.py      # ~3 minutes
-python src/make_maps.py
+src/fetch_data.sh /tmp/dl           # state shapefiles from GitHub
+python src/fetch_census.py          # Census 2011 PCA workbooks for all 640 districts
+./src/run_all.sh                    # every state, three at a time
+python src/summarise.py
+python src/build_web_data.py
 ```
 
 ## Data sources and licences
 
-- Village, tehsil, district and current AC/PC polygons: [datta07/INDIAN-SHAPEFILES](https://github.com/datta07/INDIAN-SHAPEFILES), which is Census-2011 coded.
-- Census 2011 Primary Census Abstract at town, village and ward level, 21 Haryana district workbooks: [Census of India data catalogue](https://censusindia.gov.in/nada/index.php/catalog), entries 6260 to 6280. Stored in `data/census_pca_tv/`.
+- Village, tehsil, district and current assembly/parliament polygons:
+  [datta07/INDIAN-SHAPEFILES](https://github.com/datta07/INDIAN-SHAPEFILES), Census-2011 coded and
+  derived from DataMeet / Survey of India layers.
+- Population, SC and ST counts: Census of India 2011, Primary Census Abstract at town, village and
+  ward level, from the [Census NADA catalogue](https://censusindia.gov.in/nada/index.php/catalog),
+  one workbook per district.
 - Algorithm library: [GerryChain](https://github.com/mggg/GerryChain) (MGGG Redistricting Lab).
 
 Check each source's licence before the public launch.
+
+
+## Results of the all-states run (illustrative)
+
+- 36 of 36 states and UTs modelled: Lok Sabha 543 -> 824, assembly 4123 -> 6188 seats (uniform x1.5, round half up). Current assembly counts come from the secondary source in `data/states.json`, not ECI orders.
+- 25 states are drawn from village polygons and 11 from sub-district polygons only (coarser, flagged on the site).
+- Seats more than 10% from their state average: 54 assembly and 43 Lok Sabha seats. Worst state maximum, by state: AS 64%, PY 37%, CG 34%, TN 21%, LD 19%, UK 18%, AN 18%, GJ 16%, UP 16%, BR 15%, OD 12%, AP 12%, TS 12%, RJ 12%, PB 11%, JH 10%, AR 10%.
+- Known causes: islands and far enclaves (Andaman and Nicobar, Lakshadweep, Puducherry), districts that cannot be split into whole seats, and states where the map data leaves disconnected pieces. These are shown as produced, not tuned away.
